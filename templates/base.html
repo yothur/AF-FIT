@@ -174,7 +174,7 @@
     <header class="topbar">
         <a href="{{ url_for('auth.pagina_principal') }}" class="logo">AF<span>FIT</span></a>
 
-        {% if session.get('usuario_id') %}
+        {% if current_user.is_authenticated %}
         <nav class="nav">
             <a href="{{ url_for('usuarios.pagina_inicial') }}">Início</a>
             <a href="{{ url_for('usuarios.listarusuarios') }}">Usuários</a>

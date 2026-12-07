@@ -1,4 +1,5 @@
 from flask import Flask
+from flask_login import LoginManager
 from configdb import db
 from dotenv import load_dotenv
 load_dotenv()
@@ -6,21 +7,30 @@ from enviaremail import avisar_planos_a_vencer
 from blueprints.usuarios import usuarios_bp
 from blueprints.auth import auth_bp
 from blueprints.planos import planos_bp
+from repository.usuariodao import UsuarioDAO
 import os
 
 
 app = Flask(__name__)
+login_manager = LoginManager(app)
+login_manager.login_view = 'auth.login'
+login_manager.login_message = 'Faça Login Pra Acessar!'
+login_manager.login_message_category = 'erro'
 
 app.secret_key = os.getenv("SECRET_KEY")
 
 # [CONECTAR COM O BANCO] - app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://usuario:senha@localhost:5432/nome-do-banco'
 app.config['SQLALCHEMY_DATABASE_URI'] = (
-    'postgresql+psycopg2://usuario:senha@localhost:5432/AFFIT'
+    'postgresql+psycopg2://postgres:femtogodhand8@localhost:5432/AFFIT'
 )
-
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = True
 
 db.init_app(app)
+
+@login_manager.user_loader
+def user_loader(id):
+    usuario = UsuarioDAO.buscar_por_id(id)
+    return usuario
 
 
 app.register_blueprint(usuarios_bp)

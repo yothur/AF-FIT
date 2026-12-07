@@ -1,6 +1,7 @@
 from configdb import db
+from flask_login import UserMixin
 
-class Usuario(db.Model):
+class Usuario(UserMixin, db.Model):
 
     __tablename__ = "usuario"
 
