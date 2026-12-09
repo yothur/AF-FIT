@@ -5,7 +5,7 @@ import os
 PLAN_EXPIRATION_TIME = int(os.getenv("PLAN_EXPIRATION_TIME"))
 
 def calcular_vencimento():
-    return datetime.now(timezone.utc) + timedelta(minutes=1)
+    return datetime.now(timezone.utc) + timedelta(days=PLAN_EXPIRATION_TIME)
 
 class Plano(db.Model):
 
@@ -25,4 +25,14 @@ class Plano(db.Model):
 
     def renew(self, escolha):
         self.escolha = escolha
-        self.vencimento = datetime.now(timezone.utc) + timedelta(minutes=1)
+        self.vencimento = datetime.now(timezone.utc) + timedelta(days=PLAN_EXPIRATION_TIME)
+
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'usuario_id': self.usuario_id,
+            'escolha': self.escolha,
+            'vencimento': self.vencimento,
+            'usuario': self.usuario
+        }

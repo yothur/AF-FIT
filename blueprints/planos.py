@@ -1,53 +1,54 @@
-from flask import Blueprint, render_template, request, flash
+from flask import Blueprint, request, jsonify
 from modelos.usuario import Usuario
-from services.auth_services import is_authenticate
+from flask_login import login_required
 from services.plano_services import criar_plano, renovacao_plano, remocao_plano
 
 planos_bp = Blueprint('planos', __name__, url_prefix='/planos')
 
 @planos_bp.route('/')
+@login_required
 def pagina_planos():
-    if is_authenticate():
-        return render_template('planos.html')
-    return render_template('index.html')
+    return jsonify({
+        'sucesso': 'Você está na página dos planos'
+    }), 200
 
-@planos_bp.route('/novo/<int:usuario_id>', methods=['GET', 'POST'])
+@planos_bp.route('/novo/<int:usuario_id>', methods=['POST'])
+@login_required
 def novo_plano(usuario_id):
-    if is_authenticate():
-        if request.method == 'POST':
-            try:
-                criar_plano(usuario_id, request.form.get('escolha'))
-                flash('Plano Cadastrado.', 'sucesso')
-            except ValueError as error:
-                flash(str(error), 'erro')
-            return render_template('principal.html')
-        return render_template('novo_plano.html', usuario=Usuario.query.get(usuario_id))
-    return render_template('index.html')
+    dados = request.get_json()
+    try:
+        criar_plano(usuario_id, dados.get('escolha'))
+        return jsonify({
+            'sucesso': f'plano criado com suceso para: {Usuario.query.get(usuario_id).email}'
+        }), 201
+    except ValueError as error:
+        return jsonify({'erro': str(error)})
 
 
-@planos_bp.route('/renovar/<int:usuario_id>', methods=['GET', 'POST'])
+@planos_bp.route('/renovar/<int:usuario_id>', methods=['POST'])
+@login_required
 def renovar_plano(usuario_id):
-    if is_authenticate():
-        if request.method == 'POST':
-            try:
-                renovacao_plano(usuario_id, request.form.get('escolha'))
-                flash('Plano Renovado!', 'sucesso')
-            except ValueError as error:
-                flash(str(error), 'erro')
-            return render_template('principal.html')
-        return render_template('novo_plano.html', usuario=Usuario.query.get(usuario_id))
-    return render_template('index.html')
+    dados = request.get_json()
+    try:
+        renovacao_plano(usuario_id, dados.get('escolha'))
+        return jsonify({
+            'sucesso': f'plano renovado com sucesso para: {Usuario.query.get(usuario_id).email} '
+        }), 201
+    except ValueError as error:
+        return jsonify({
+            'erro': str(error)
+        }), 400 
 
 
-@planos_bp.route('/remover/<int:usuario_id>', methods=['GET', 'POST'])
+@planos_bp.route('/remover/<int:usuario_id>', methods=['POST'])
+@login_required
 def remover_plano(usuario_id):
-    if is_authenticate():
-        if request.method == 'POST':
-            try:
-                remocao_plano(usuario_id)
-                flash('Plano removido!', 'sucesso')
-            except ValueError as error:
-                flash(str(error), 'erro')
-            return render_template('principal.html')
-        return render_template('remocao_plano.html', usuario=Usuario.query.get(usuario_id))
-    return render_template('index.html')
+    try:
+        remocao_plano(usuario_id)
+        return jsonify({
+            'sucesso': f'plano removido com sucesso para: {Usuario.query.get(usuario_id).email}'
+        }), 200
+    except ValueError as error:
+        return jsonify({
+            'erro': str(error)
+        }), 400

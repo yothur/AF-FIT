@@ -18,3 +18,4 @@ class PlanoDAO:
         plano = Plano.query.filter_by(usuario_id=id).first()
         db.session.delete(plano)
         db.session.commit()
+
