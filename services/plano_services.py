@@ -1,15 +1,6 @@
 from repository.planodao import PlanoDAO
 from modelos.usuario import Usuario
 
-
-def criar_plano(usuario_id, escolha):
-    usuario = Usuario.query.get(usuario_id)
-    if not usuario:
-        raise ValueError('Usuário não existe!')
-    if usuario.plano:
-        raise ValueError('Usuário possui plano!')
-    return PlanoDAO.salvar(usuario.id, escolha)
-
 def renovacao_plano(usuario_id, escolha):
     usuario = Usuario.query.get(usuario_id)
     if not usuario:
