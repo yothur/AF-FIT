@@ -1,10 +1,13 @@
 from configdb import db
 from modelos.usuario import Usuario
+from modelos.plano import Plano
 
 class UsuarioDAO:
     @staticmethod
-    def salvar(usuario):
+    def salvar(usuario, escolha):
         db.session.add(usuario)
+        db.session.flush()
+        db.session.add(Plano(usuario_id=usuario.id, escolha=escolha))
         db.session.commit()
 
     @staticmethod

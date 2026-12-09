@@ -4,7 +4,7 @@ from configdb import db
 from dotenv import load_dotenv
 load_dotenv()
 from enviaremail import avisar_planos_a_vencer
-from blueprints.usuarios import usuarios_bp
+from blueprints.admin import admin_bp
 from blueprints.auth import auth_bp
 from blueprints.planos import planos_bp
 from repository.usuariodao import UsuarioDAO
@@ -20,6 +20,8 @@ login_manager.login_message_category = 'erro'
 app.secret_key = os.getenv("SECRET_KEY")
 
 # [CONECTAR COM O BANCO] - app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://usuario:senha@localhost:5432/nome-do-banco'
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://postgres:femtogodhand8@localhost:5432/AFFIT'
 
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = True
 
@@ -37,7 +39,7 @@ def user_nao_logado():
     }), 401
 
 
-app.register_blueprint(usuarios_bp)
+app.register_blueprint(admin_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(planos_bp)
 

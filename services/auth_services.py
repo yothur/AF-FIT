@@ -5,7 +5,7 @@ def logar(email, senha):
     usuario = UsuarioDAO.buscar_por_email(email)
     if not usuario:
         raise ValueError("Erro ao fazer login")
-    elif usuario.senha == senha and usuario.is_admin:
+    elif usuario.senha == senha:
         login_user(usuario)
     else:
         raise ValueError("Erro ao fazer login")

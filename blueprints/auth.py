@@ -1,16 +1,8 @@
 from flask import Blueprint,request, jsonify
 from services.auth_services import logar
-from flask_login import login_required, logout_user, current_user
+from flask_login import login_required, logout_user
 
 auth_bp = Blueprint('auth', __name__)
-
-@auth_bp.route('/')
-def pagina_principal():
-    if current_user.is_authenticated:
-        return jsonify({
-            'sucesso': 'Você está autenticado'
-        }), 200
-    return jsonify({'erro': 'Você não está autenticado'}),401
 
 @auth_bp.route('/login', methods=['POST'])
 def login():
