@@ -26,3 +26,13 @@ class Plano(db.Model):
     def renew(self, escolha):
         self.escolha = escolha
         self.vencimento = datetime.now(timezone.utc) + timedelta(days=PLAN_EXPIRATION_TIME)
+
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'usuario_id': self.usuario_id,
+            'escolha': self.escolha,
+            'vencimento': self.vencimento,
+            'usuario': self.usuario
+        }

@@ -1,26 +1,34 @@
-from flask import Blueprint, render_template, request, session, flash
-from services.auth_services import is_authenticate, logar
+from flask import Blueprint,request, jsonify
+from services.auth_services import logar
+from flask_login import login_required, logout_user, current_user
 
 auth_bp = Blueprint('auth', __name__)
 
 @auth_bp.route('/')
 def pagina_principal():
-    if is_authenticate():
-        return render_template('principal.html')
-    return render_template('index.html')
+    if current_user.is_authenticated:
+        return jsonify({
+            'sucesso': 'Você está autenticado'
+        }), 200
+    return jsonify({'erro': 'Você não está autenticado'}),401
 
-@auth_bp.route('/login', methods=['GET', 'POST'])
+@auth_bp.route('/login', methods=['POST'])
 def login():
-    if is_authenticate():
-        return render_template('principal.html')
+    dados = request.get_json()
     try:
-        logar(request.form.get('email').strip(), request.form.get('senha'))
-        return render_template('principal.html')
+        logar(dados.get('email').strip(), dados.get('senha').strip())
+        return jsonify({
+            'sucesso': 'login realizado'
+        }), 200
     except ValueError as error:
-        flash(str(error), 'erro')
-    return render_template('index.html')
+        return jsonify({
+            'erro' : str(error)
+        }), 400
 
 @auth_bp.route('/logout')
+@login_required
 def logout():
-    session.pop('usuario_id', None)
-    return render_template('index.html')
+    logout_user()
+    return jsonify({
+        'sucesso': 'logout com sucesso'
+    }),200

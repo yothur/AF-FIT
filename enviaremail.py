@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 REMETENTE = os.getenv("EMAIL_REMETENTE")
 SENHA_APP = os.getenv("EMAIL_SENHA_APP")
-DIAS_ANTES = 3
+DIAS_ANTES = 1
 
 def enviaremail(nome, destino, vencimento):
     corpo_email = f"""
