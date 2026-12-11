@@ -2,7 +2,6 @@ from flask import Blueprint,jsonify, request
 from flask_login import login_required, current_user
 from services.ficha_service import visualizar_ficha_personal, criar_ficha, cadastrar_aluno, deletar_ficha, deletar_ficha_Inativas
 
-
 personal_bp = Blueprint('personal', __name__, url_prefix='/personal')
 
 @personal_bp.route('/princiapl')

@@ -1,7 +1,7 @@
 from flask import Blueprint,jsonify, request
 from flask_login import login_required, current_user
 from services.ficha_service import visualizar_ficha_aluno
-from services.usuario_services import editaSenha
+from services.usuario_services import edita_senha
 
 aluno_bp = Blueprint('aluno', __name__, url_prefix='/aluno')
 
@@ -49,7 +49,7 @@ def editar_senha():
     if current_user.is_aluno:
         dados = request.get_json()
         try:
-            editaSenha(dados.get('email'), dados.get('nova_senha'))
+            edita_senha(dados.get('email'), dados.get('nova_senha'))
             return jsonify({
                 'sucesso': 'senha alterada'
             }), 200

@@ -9,18 +9,18 @@ class FichaDAO:
         return ficha
 
     @staticmethod
-    def buscarFicha(aluno):
+    def buscar_ficha(aluno):
         return Ficha.query.filter_by(aluno_id = aluno, ativa = True).first()
 
     @staticmethod
-    def desativarFicha(aluno):
+    def desativar_ficha(aluno):
         ficha = Ficha.query.filter_by(aluno_id = aluno, ativa = True).first()
         if ficha is not None:
             ficha.ativa = False
         return ficha
 
     @staticmethod
-    def deletarTodas(ficha, aluno_id):
+    def deletar(aluno_id):
         ficha = Ficha.query.filter_by(aluno_id = aluno_id, ativa = True).first()
         for dia in ficha.dias:
             for exercicio in dia.exercicios:
@@ -30,7 +30,7 @@ class FichaDAO:
         db.session.commit()
 
     @staticmethod
-    def deletarInativas(aluno_id):
+    def deletar_inativas(aluno_id):
         fichas = Ficha.query.filter_by(aluno_id = aluno_id, ativa = False).all()
         for ficha in fichas:
             for dia in ficha.dias:
@@ -41,5 +41,5 @@ class FichaDAO:
         db.session.commit()
 
     @staticmethod
-    def buscarFichaInativas(aluno):
+    def buscar_ficha_inativas(aluno):
             return Ficha.query.filter_by(aluno_id = aluno, ativa = False).all()

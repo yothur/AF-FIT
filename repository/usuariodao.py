@@ -11,7 +11,7 @@ class UsuarioDAO:
         db.session.commit()
 
     @staticmethod
-    def salvarPersonal(usuario):
+    def salvar_personal(usuario):
         db.session.add(usuario)
         db.session.commit()
 

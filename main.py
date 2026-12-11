@@ -10,20 +10,25 @@ from blueprints.planos import planos_bp
 from blueprints.aluno import aluno_bp
 from blueprints.personal import personal_bp
 from repository.usuariodao import UsuarioDAO
+from flask_cors import CORS
 import os
 
-
 app = Flask(__name__)
+CORS(app, resources={
+    r"/api/*": {
+        "origins": [
+            "http://localhost:5173",
+            "http://127.0.0.1:5173"
+        ]
+    }
+})
 login_manager = LoginManager(app)
-login_manager.login_view = 'auth.login'
-login_manager.login_message = 'Faça Login Pra Acessar!'
-login_manager.login_message_category = 'erro'
 
 app.secret_key = os.getenv("SECRET_KEY")
 
 # [CONECTAR COM O BANCO] - app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://usuario:senha@localhost:5432/nome-do-banco'
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://postgres:12345@localhost:5432/AFFIT'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql+psycopg2://postgres:femtogodhand8@localhost:5432/AFFIT'
 
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = True
 
