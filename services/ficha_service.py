@@ -38,7 +38,7 @@ def criar_ficha(personal_id, aluno_id, nome, dados):
             )
             treino_dia.exercicios.append(treino_exercicio)
         ficha.dias.append(treino_dia)
-    FichaDAO.desativarFicha(aluno.id)
+    FichaDAO.desativar_ficha(aluno.id)
     return FichaDAO.salvar(ficha)
 
 def visualizar_ficha_personal(aluno_id, personal_id):
@@ -47,7 +47,7 @@ def visualizar_ficha_personal(aluno_id, personal_id):
         raise ValueError ("Aluno não encontrado")
     if aluno.personal_id != personal_id:
         raise ValueError("Esse aluno nao é seu")
-    ficha = FichaDAO.buscarFicha(aluno.id)
+    ficha = FichaDAO.buscar_ficha(aluno.id)
     if not ficha:
         raise ValueError("Esse aluno nao tem ficha")
     return ficha
@@ -58,7 +58,7 @@ def visualizar_ficha_aluno(aluno_id):
         raise ValueError ("Aluno não encontrado")
     if aluno.plano.is_expired:
         raise ValueError("O aluno nao tem plano ativo")
-    ficha = FichaDAO.buscarFicha(aluno.id)
+    ficha = FichaDAO.buscar_ficha(aluno.id)
     if not ficha:
         raise ValueError("Esse aluno nao tem ficha")
     return ficha
@@ -67,17 +67,17 @@ def deletar_ficha(aluno_id):
     aluno = UsuarioDAO.buscar_por_id(aluno_id)
     if not aluno:
         raise ValueError("Aluno nao encontrado")
-    ficha = FichaDAO.buscarFicha(aluno.id)
+    ficha = FichaDAO.buscar_ficha(aluno.id)
     if not ficha:
         raise ValueError("Esse aluno nao tem ficha")
-    return FichaDAO.deletar(ficha, aluno_id)
+    return FichaDAO.deletar(aluno_id)
 
 def deletar_ficha_Inativas(aluno_id):
     aluno = UsuarioDAO.buscar_por_id(aluno_id)
     if not aluno:
         raise ValueError("Aluno nao encontrado")
-    ficha = FichaDAO.buscarFichaInativas(aluno.id)
+    ficha = FichaDAO.buscar_ficha_inativas(aluno.id)
     if not ficha:
         raise ValueError("Esse aluno nao tem fichas inativas")
-    return FichaDAO.deletarInativas(aluno_id)
+    return FichaDAO.deletar_inativas(aluno_id)
 
