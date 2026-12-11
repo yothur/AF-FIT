@@ -43,7 +43,7 @@ def visualizar_ficha():
         'erro':'Não autorizado!'
     }), 401
 
-@aluno_bp.route('/editarsenha', methods=['PUT'])
+@aluno_bp.route('/editarsenha', methods=['PATCH'])
 @login_required
 def editar_senha():
     if current_user.is_aluno:
