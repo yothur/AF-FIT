@@ -14,11 +14,20 @@ def cadastrar(nome, email, senha, escolha):
     if not validarSenha(senha):
         return UsuarioDAO.salvar(Usuario(nome=nome, email=email, senha=senha), escolha)
 
+def cadastrarPersonal(nome, email, senha):
+    usuario = UsuarioDAO.buscar_por_email(email)
+    if usuario:
+        raise ValueError("Usuario Existente")
+    if not nome or not email:
+        raise ValueError("Preencha os campos")
+    if not validarSenha(senha):
+        return UsuarioDAO.salvarPersonal(Usuario(nome=nome, email=email, senha=senha, tipo="personal"))
+
 def buscarUsuario(nome):
     planos_ativos = []
     planos_inativos = []
     for usuario in UsuarioDAO.listar_usuarios():
-        if not usuario.is_admin:
+        if not usuario.is_admin and not usuario.is_personal:
             if not nome or nome in usuario.nome:
                 if usuario.plano.is_expired:
                     planos_inativos.append(usuario)
@@ -31,3 +40,10 @@ def buscarUsuario(nome):
             'planos_ativos': [u.to_dict() for u in planos_ativos],
             'planos_inativos': [u.to_dict() for u in planos_inativos]
         }
+
+def editaSenha(email, nova_senha):
+    aluno = UsuarioDAO.buscar_por_email(email)
+    if not aluno:
+        raise ValueError("Usuario nao encontrado")
+    if not validarSenha(nova_senha):
+        return UsuarioDAO.editar_senha(email, nova_senha)

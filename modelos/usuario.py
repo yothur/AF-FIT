@@ -9,11 +9,23 @@ class Usuario(UserMixin, db.Model):
     nome = db.Column(db.String(150), nullable = False)
     email = db.Column(db.String(150), nullable = False) 
     senha = db.Column(db.String(255), nullable = False)
-    tipo = db.Column(db.String(150), default = "usuario")
+    tipo = db.Column(db.String(150), default = "aluno")
+
+    personal_id = db.Column(db.Integer, db.ForeignKey("usuario.id"), nullable=True)
+
+    personal = db.relationship("Usuario", remote_side=[id], backref="alunos")
 
     @property
     def is_admin(self):
         return self.tipo == "admin"
+
+    @property
+    def is_aluno(self):
+        return self.tipo == "aluno"
+
+    @property
+    def is_personal(self):
+        return self.tipo == "personal"
 
     def to_dict(self):
         return {
