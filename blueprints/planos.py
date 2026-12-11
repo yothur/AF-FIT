@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from modelos.usuario import Usuario
 from flask_login import login_required
 from services.plano_services import renovacao_plano
-from admin import admin_required
+from blueprints.admin import admin_required
 
 planos_bp = Blueprint('planos', __name__, url_prefix='/planos')
 
