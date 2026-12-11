@@ -1,16 +1,8 @@
 from flask import Blueprint,request,jsonify
-from services.usuario_services import cadastrar, buscarUsuario
+from services.usuario_services import cadastrar, buscarUsuario, cadastrarPersonal
 from flask_login import login_required, current_user
 
-admin_bp = Blueprint('admin', __name__)
-
-@admin_bp.route('/')
-def pagina_principal():
-    if current_user.is_authenticated:
-        return jsonify({
-            'sucesso': 'Você está autenticado'
-        }), 200
-    return jsonify({'erro': 'Você não está autenticado'}),401
+admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 @admin_bp.route('/dashboard')
 @login_required
@@ -41,13 +33,30 @@ def cadastrarusuario():
         'erro': 'Não autorizado!'
     })
 
-@admin_bp.route('/listarusuarios', methods=['GET', 'POST'])
+@admin_bp.route('/cadastrarpersonal', methods=['POST'])
 @login_required
-def listarusuarios():
+def cadastrarpersonal():
     if current_user.is_admin:
         dados = request.get_json()
         try:
-            return jsonify([buscarUsuario(dados.get('nome'))]), 200
+            cadastrarPersonal(dados.get('nome'), dados.get('email'), dados.get('senha'))
+            return jsonify({
+                'sucesso': 'Personal cadastrado com sucesso'
+            }), 201
+        except ValueError as error:
+            return jsonify({
+                'erro': str(error)
+            }), 400
+    return jsonify({
+        'erro': 'Não autorizado!'
+    })
+
+@admin_bp.route('/listarusuarios')
+@login_required
+def listarusuarios():
+    if current_user.is_admin:
+        try:
+            return jsonify([buscarUsuario(request.args.get('nome', ''))]), 200
         except ValueError as error:
             return jsonify({
                 'erro': str(error)
