@@ -5,7 +5,7 @@ import os
 PLAN_EXPIRATION_TIME = int(os.getenv("PLAN_EXPIRATION_TIME"))
 
 def calcular_vencimento():
-    return datetime.now(timezone.utc) + timedelta(days=3, minutes=1)
+    return datetime.now(timezone.utc) + timedelta(days=PLAN_EXPIRATION_TIME)
 
 class Plano(db.Model):
 
