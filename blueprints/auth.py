@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, flash
+from flask import Blueprint,request,jsonify
 from services.auth_services import logar
 from flask_login import login_required, logout_user, current_user
 
@@ -7,21 +7,28 @@ auth_bp = Blueprint('auth', __name__)
 @auth_bp.route('/')
 def pagina_principal():
     if current_user.is_authenticated:
-        return render_template('principal.html')
-    return render_template('index.html')
+        return jsonify({
+            'sucesso': 'Você está autenticado'
+        }), 200
+    return jsonify({'erro': 'Você não está autenticado'}),401
 
-@auth_bp.route('/login', methods=['GET', 'POST'])
+@auth_bp.route('/login', methods=['POST'])
 def login():
-    if request.method == "GET":
-        return render_template('index.html')
+    dados = request.get_json()
     try:
-        logar(request.form.get('email').strip(), request.form.get('senha').strip())
-        return render_template('principal.html')
+        logar(dados.get('email').strip(), dados.get('senha').strip())
+        return jsonify({
+            'sucesso': 'login realizado'
+        }), 200
     except ValueError as error:
-        flash(str(error), 'erro')
+        return jsonify({
+            'erro' : str(error)
+        }), 400
 
 @auth_bp.route('/logout')
 @login_required
 def logout():
     logout_user()
-    return render_template('index.html')
+    return jsonify({
+        'sucesso': 'logout com sucesso'
+    }),200
